@@ -1,0 +1,30 @@
+/* Konfigurasi dasar font, warna latar, dan kehalusan teks */
+html, body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+overflow-x: hidden;
+background-color: #f3f6f5;
+color: #1e293b;
+-webkit-font-smoothing: antialiased;
+}
+
+/* Tipografi display untuk judul */
+h1, h2, h3, .font-display {
+font-family: 'Sora', sans-serif;
+letter-spacing: -0.025em;
+}
+
+/* Animasi transisi masuk */
+.fade-in {
+animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(8px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
