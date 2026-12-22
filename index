@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD Keuangan - Universitas Ibn Khaldun Bogor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Sora"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(15, 118, 110, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- ==================== 1. ON-BOARDING SCREEN ==================== -->
+    <div id="onboarding-screen" class="min-h-screen w-full flex flex-col items-center justify-between bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 text-white px-5 py-8 sm:py-10 relative overflow-hidden">
+        <!-- Decorative Blobs -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl pointer-events-none"></div>
+
+        <!-- Top Bar -->
+        <div class="w-full max-w-md flex items-center justify-between relative z-10">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-900 to-green-950 p-1 flex items-center justify-center border border-amber-400/90 shadow-md">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 12 L100 32 L100 64 C100 88 80 102 60 110 C40 102 20 88 20 64 L20 32 Z" fill="none" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+                        <polygon points="60,26 63.5,35 73,35 65.5,41 68,50 60,44.5 52,50 54.5,41 47,35 56.5,35" fill="#facc15"/>
+                        <text x="60" y="76" text-anchor="middle" fill="#fef08a" font-family="'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="800">UIKA</text>
+                        <text x="60" y="92" text-anchor="middle" fill="#fde047" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" letter-spacing="1.8">BGR</text>
+                    </svg>
+                </div>
+                <span class="font-bold text-sm tracking-tight text-white/95">SIAKAD UIKA</span>
+            </div>
+            <button onclick="finishOnboarding()" class="text-xs font-semibold text-white/75 hover:text-white px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors">
+                Lewati
+            </button>
+        </div>
+
+        <!-- Slide Content -->
+        <div class="w-full max-w-md flex-1 flex flex-col items-center justify-center text-center my-8 relative z-10">
+            <!-- Slide 1 -->
+            <div id="ob-slide-0" class="ob-slide space-y-6 fade-in">
+                <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500/30 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center shadow-2xl backdrop-blur-md">
+                    <i data-lucide="graduation-cap" class="w-14 h-14 text-emerald-300"></i>
+                </div>
+                <div class="space-y-2.5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[11px] font-bold uppercase tracking-wider">Portal Akademik</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Pantau Akademik &amp; Keuangan dalam Satu Aplikasi</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">Akses profil mahasiswa, IPK, KRS, jadwal kuliah, hingga pembayaran UKT Universitas Ibn Khaldun Bogor langsung dari genggamanmu.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div id="ob-slide-1" class="ob-slide hidden space-y-6 fade-in">
+                <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-amber-500/30 to-orange-500/20 border border-amber-400/30 flex items-center justify-center shadow-2xl backdrop-blur-md">
+                    <i data-lucide="refresh-cw" class="w-14 h-14 text-amber-300"></i>
+                </div>
+                <div class="space-y-2.5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-[11px] font-bold uppercase tracking-wider">Fitur Baru</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Tagihan Belum Muncul? Minta Langsung di Sini</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">Dengan fitur <strong>Cek Ulang / Minta Tagihan</strong>, sistem melakukan sinkronisasi otomatis dan membuat tiket pelacakan ke bagian keuangan.</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div id="ob-slide-2" class="ob-slide hidden space-y-6 fade-in">
+                <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500/30 to-violet-500/20 border border-indigo-400/30 flex items-center justify-center shadow-2xl backdrop-blur-md">
+                    <i data-lucide="bell-ring" class="w-14 h-14 text-indigo-300"></i>
+                </div>
+                <div class="space-y-2.5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-bold uppercase tracking-wider">Aman &amp; Real-Time</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Notifikasi Instan &amp; Pembayaran Virtual Account</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">Terima notifikasi lonceng begitu tagihan terbit dan selesaikan pembayaran UKT dengan cepat melalui Virtual Account BNI.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="w-full max-w-md space-y-5 relative z-10">
+            <!-- Dots Indicator -->
+            <div class="flex items-center justify-center gap-2">
+                <button onclick="goToSlide(0)" id="ob-dot-0" class="h-2 w-7 rounded-full bg-emerald-400 transition-all"></button>
+                <button onclick="goToSlide(1)" id="ob-dot-1" class="h-2 w-2 rounded-full bg-white/30 transition-all"></button>
+                <button onclick="goToSlide(2)" id="ob-dot-2" class="h-2 w-2 rounded-full bg-white/30 transition-all"></button>
+            </div>
+            <!-- Action Button -->
+            <button id="ob-next-btn" onclick="nextSlide()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                <span id="ob-next-label">Lanjut</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="hidden min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-4 relative overflow-hidden">
+        <!-- Decorative Blobs matching On-Boarding -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-emerald-400/20 p-6 sm:p-8 fade-in">
+            <!-- Logo Header -->
+            <div class="flex flex-col items-center text-center mb-7">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-950 p-1.5 flex items-center justify-center shadow-md border-2 border-amber-400/90 mb-3.5">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 12 L100 32 L100 64 C100 88 80 102 60 110 C40 102 20 88 20 64 L20 32 Z" fill="none" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+                        <polygon points="60,26 63.5,35 73,35 65.5,41 68,50 60,44.5 52,50 54.5,41 47,35 56.5,35" fill="#facc15"/>
+                        <text x="60" y="76" text-anchor="middle" fill="#fef08a" font-family="'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="800">UIKA</text>
+                        <text x="60" y="92" text-anchor="middle" fill="#fde047" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" letter-spacing="1.8">BGR</text>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">SIAKAD Mahasiswa</h1>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">Universitas Ibn Khaldun Bogor</p>
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label for="login-nim" class="block text-xs font-bold text-slate-700 mb-1.5">NIM Mahasiswa</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </span>
+                        <input id="login-nim" type="text" value="241106041777" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 text-sm font-semibold text-slate-800 outline-none transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                        </span>
+                        <input id="login-password" type="password" value="uika2026" required class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 text-sm font-semibold text-slate-800 outline-none transition-all">
+                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-emerald-600 transition-colors" title="Tampilkan / Sembunyikan Kata Sandi">
+                            <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98] mt-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    Masuk ke SIAKAD
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                <button type="button" onclick="backToOnboarding()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Lihat Panduan Awal (On-Boarding)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. MAIN APP SHELL (DASHBOARD) ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col bg-[#f3f6f5]">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-40 bg-emerald-950 text-white border-b border-emerald-800/70 shadow-sm">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+                <!-- Brand (ALWAYS visible on mobile & desktop) -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-950 p-1 flex items-center justify-center shadow-sm border border-amber-400/90 shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 12 L100 32 L100 64 C100 88 80 102 60 110 C40 102 20 88 20 64 L20 32 Z" fill="none" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+                            <polygon points="60,26 63.5,35 73,35 65.5,41 68,50 60,44.5 52,50 54.5,41 47,35 56.5,35" fill="#facc15"/>
+                            <text x="60" y="76" text-anchor="middle" fill="#fef08a" font-family="'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="800">UIKA</text>
+                            <text x="60" y="92" text-anchor="middle" fill="#fde047" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" letter-spacing="1.8">BGR</text>
+                        </svg>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <div class="text-xs sm:text-sm font-extrabold text-white truncate">SIAKAD Mahasiswa</div>
+                        <span class="text-[11px] text-emerald-100/80 font-medium truncate">Universitas Ibn Khaldun Bogor</span>
+                    </div>
+                </div>
+
+                <!-- Right Header Actions -->
+                <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                    <!-- Notification Bell -->
+                    <div id="notif-wrapper" class="relative">
+                        <button onclick="toggleNotifications()" class="relative p-2 rounded-xl text-emerald-100 hover:text-white hover:bg-white/10 transition-colors" title="Notifikasi">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-emerald-950"></span>
+                        </button>
+                        <div id="notif-dropdown" class="hidden fixed inset-x-4 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden z-50">
+                            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-emerald-50/60">
+                                <span class="text-xs font-bold text-slate-800">Notifikasi</span>
+                                <button onclick="markAllRead()" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800">Tandai dibaca</button>
+                            </div>
+                            <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reset Simulation -->
+                    <button onclick="resetSimulation()" class="p-2 rounded-xl text-emerald-200 hover:text-white hover:bg-white/10 transition-colors" title="Reset Simulasi">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Logout -->
+                    <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-200 hover:text-white hover:bg-rose-500/20 border border-transparent hover:border-rose-400/30 transition-all" title="Keluar">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (pb-24 so nothing is covered by bottom nav) -->
+        <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-24">
+
+            <!-- TAB: BERANDA -->
+            <section id="tab-beranda" class="space-y-5 sm:space-y-6 fade-in">
+                <!-- Student Profile Banner (matched to On-Boarding gradient) -->
+                <div class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white shadow-lg border border-emerald-700/40">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5 sm:gap-4">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/20 backdrop-blur-md border border-emerald-400/40 flex items-center justify-center text-lg sm:text-xl font-display font-extrabold text-emerald-200 shrink-0">
+                                RW
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-emerald-200/90">Selamat Datang Kembali,</p>
+                                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight truncate leading-snug">Rayhan Wafi</h1>
+                                <p class="text-xs sm:text-[13px] text-emerald-100/85 font-mono mt-0.5">NIM: 241106041777 &bull; Teknik Informatika</p>
+                            </div>
+                        </div>
+                        <span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 backdrop-blur-md border border-emerald-400/35 text-emerald-100 shrink-0">
+                            Semester Ganjil 2026/2027
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Academic Summary Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500">IPK Kumulatif</span>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-slate-900">3.77</div>
+                        <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">Sangat Memuaskan</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500">Total SKS</span>
+                            <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-slate-900">112</div>
+                        <div class="text-[11px] text-slate-500 font-medium mt-0.5">Dari 144 SKS</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500">Status</span>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">Aktif</div>
+                        <div class="text-[11px] text-slate-500 font-medium mt-0.5">Semester 5</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-slate-500">Kehadiran</span>
+                            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-slate-900">96%</div>
+                        <div class="text-[11px] text-slate-500 font-medium mt-0.5">Semester ini</div>
+                    </div>
+                </div>
+
+                <!-- Widget Shortcut Pembayaran UKT -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div id="beranda-billing-icon" class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">Status Pembayaran UKT</h3>
+                            <p id="beranda-billing-text" class="text-xs text-slate-500 mt-0.5">Tagihan semester Ganjil 2026/2027 belum terbit.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('pembayaran')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-sm transition-all shrink-0">
+                        Cek Pembayaran <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- TAB: PEMBAYARAN -->
+            <section id="tab-pembayaran" class="hidden space-y-5 fade-in">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Pembayaran UKT</h2>
+                        <p class="text-xs text-slate-500">Semester Ganjil 2026/2027</p>
+                    </div>
+                    <button onclick="switchTab('beranda')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali
+                    </button>
+                </div>
+
+                <!-- Dynamic Billing Container -->
+                <div id="billing-container"></div>
+            </section>
+
+            <!-- TAB: KRS -->
+            <section id="tab-krs" class="hidden space-y-4 fade-in">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kartu Rencana Studi (KRS)</h2>
+                    <p class="text-xs text-slate-500">Semester Ganjil 2026/2027 &bull; Total 13 SKS (Disetujui DPA)</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="divide-y divide-slate-100">
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Pemrograman Perangkat Bergerak + Praktikum</div>
+                                <div class="text-xs text-slate-500">TIF321 &bull; Safaruddin Hidayat A., M.Kom</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">3 SKS</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Sistem Pakar & Penunjang Keputusan</div>
+                                <div class="text-xs text-slate-500">TIF204 &bull; Dr. Erwin Hermansysah, S.Si, M.Sc</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">3 SKS</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">User Interface & User Experience</div>
+                                <div class="text-xs text-slate-500">TIF343 &bull; Hersanto Fajri, S.Ds, M.MD</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">2 SKS</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Komputer & Masyarakat</div>
+                                <div class="text-xs text-slate-500">TIF391 &bull; Dewi Primasari, S.Si., M. Kom</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">2 SKS</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Rekayasa Perangkat Lunak + Praktikum</div>
+                                <div class="text-xs text-slate-500">TIF361 &bull; Fitrah Satrya Fajar K., M. Kom</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold shrink-0">3 SKS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: JADWAL -->
+            <section id="tab-jadwal" class="hidden space-y-4 fade-in">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Jadwal Kuliah</h2>
+                    <p class="text-xs text-slate-500">Jadwal Mingguan Semester Ganjil 2026/2027</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Rabu &bull; 13:00 - 14:40</span>
+                        <div class="text-sm font-extrabold text-slate-900 mt-1">Pemrograman Perangkat Bergerak + Praktikum</div>
+                        <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Lab Software Engineering, Gedung Rise Center</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Rabu &bull; 08:00 - 09:40</span>
+                        <div class="text-sm font-extrabold text-slate-900 mt-1">User Interface & User Experience</div>
+                        <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Ruang 206, Gedung FTS</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Jumat &bull; 08:00 - 09:40</span>
+                        <div class="text-sm font-extrabold text-slate-900 mt-1">Komputer & Masyarakat</div>
+                        <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Ruang 201, Gedung FTS</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+                        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Jumat &bull; 09:40 - 11:20</span>
+                        <div class="text-sm font-extrabold text-slate-900 mt-1">Rekayasa Perangkat Lunak + Praktikum</div>
+                        <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Ruang 302, Gedung FTS</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation Bar (WhatsApp Style - Always Visible) -->
+        <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+            <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+                <button onclick="switchTab('beranda')" id="mnav-beranda" class="flex flex-col items-center justify-center gap-0.5">
+                    <span class="mnav-pill px-4 py-1 rounded-full transition-all bg-emerald-100 text-emerald-700">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                    </span>
+                    <span class="mnav-label text-[10px] font-bold text-emerald-700">Beranda</span>
+                </button>
+                <button onclick="switchTab('pembayaran')" id="mnav-pembayaran" class="flex flex-col items-center justify-center gap-0.5">
+                    <span class="mnav-pill px-4 py-1 rounded-full transition-all text-amber-600">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i>
+                    </span>
+                    <span class="mnav-label text-[10px] font-medium text-amber-700/80">Pembayaran</span>
+                </button>
+                <button onclick="switchTab('krs')" id="mnav-krs" class="flex flex-col items-center justify-center gap-0.5">
+                    <span class="mnav-pill px-4 py-1 rounded-full transition-all text-teal-600">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </span>
+                    <span class="mnav-label text-[10px] font-medium text-teal-700/80">KRS</span>
+                </button>
+                <button onclick="switchTab('jadwal')" id="mnav-jadwal" class="flex flex-col items-center justify-center gap-0.5">
+                    <span class="mnav-pill px-4 py-1 rounded-full transition-all text-sky-600">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                    </span>
+                    <span class="mnav-label text-[10px] font-medium text-sky-700/80">Jadwal</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL: FORM REQUEST TAGIHAN ==================== -->
+    <div id="modal-request" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-5 py-4 bg-gradient-to-r from-emerald-900 to-teal-800 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-plus-2" class="w-5 h-5 text-emerald-300"></i>
+                    <h3 class="font-extrabold text-sm">Form Permintaan Tagihan UKT</h3>
+                </div>
+                <button onclick="closeRequestModal()" class="p-1 rounded-lg hover:bg-white/20"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="submitBillingRequest(event)" class="p-5 space-y-3.5">
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-slate-400 font-medium">NIM</div>
+                        <div class="font-bold text-slate-800 font-mono mt-0.5">241106041777</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-slate-400 font-medium">Semester</div>
+                        <div class="font-bold text-slate-800 mt-0.5">Ganjil 2026/2027</div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                    <div class="text-slate-400 font-medium">Nama Mahasiswa</div>
+                    <div class="font-bold text-slate-800 mt-0.5">Rayhan Wafi &bull; Teknik Informatika</div>
+                </div>
+                <div>
+                    <label for="req-note" class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+                    <textarea id="req-note" rows="3" placeholder="Contoh: Tagihan UKT semester 3 belum muncul di akun saya." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 text-xs outline-none resize-none"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeRequestModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-sm">Kirim Permintaan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: KONFIRMASI BAYAR ==================== -->
+    <div id="modal-pay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="p-6 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">Konfirmasi Pembayaran</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Anda akan membayar tagihan UKT sebesar <strong class="text-slate-800">Rp 4.500.000</strong> via Virtual Account <span class="font-mono font-bold text-slate-700">8802 2411 0604 1777</span>.
+                </p>
+                <div class="flex items-center gap-2 pt-3">
+                    <button onclick="closePayModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                    <button onclick="confirmPayment()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Bayar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        // --- State ---
+        const STUDENT = {
+            name: 'Rayhan Wafi',
+            nim: '241106041777',
+            prodi: 'Teknik Informatika',
+            ipk: '3.77',
+            va: '8802 2411 0604 1777'
+        };
+
+        let obIndex = 0;
+        let billingState = 'empty'; // 'empty' | 'requested' | 'ready' | 'paid'
+        let notifications = [];
+        let toastTimer = null;
+
+        // --- On-Boarding ---
+        function goToSlide(idx) {
+            obIndex = idx;
+            for (let i = 0; i < 3; i++) {
+                document.getElementById('ob-slide-' + i).classList.toggle('hidden', i !== idx);
+                const dot = document.getElementById('ob-dot-' + i);
+                if (i === idx) {
+                    dot.className = 'h-2 w-7 rounded-full bg-emerald-400 transition-all';
+                } else {
+                    dot.className = 'h-2 w-2 rounded-full bg-white/30 transition-all';
+                }
+            }
+            document.getElementById('ob-next-label').textContent = idx === 2 ? 'Mulai Sekarang' : 'Lanjut';
+        }
+
+        function nextSlide() {
+            if (obIndex < 2) {
+                goToSlide(obIndex + 1);
+            } else {
+                finishOnboarding();
+            }
+        }
+
+        function finishOnboarding() {
+            document.getElementById('onboarding-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function backToOnboarding() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('onboarding-screen').classList.remove('hidden');
+            goToSlide(0);
+        }
+
+        // --- Login / Logout ---
+        function togglePassword() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            switchTab('beranda');
+            renderBilling();
+            renderNotifications();
+            showToast('Berhasil masuk sebagai ' + STUDENT.name);
+        }
+
+        function handleLogout() {
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('notif-dropdown').classList.add('hidden');
+            showToast('Anda telah keluar dari SIAKAD');
+        }
+
+        // --- Tab Navigation ---
+        function switchTab(tab) {
+            ['beranda', 'pembayaran', 'krs', 'jadwal'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+            });
+
+            const navStyles = {
+                beranda: {
+                    activePill: 'bg-emerald-100 text-emerald-700',
+                    activeLabel: 'font-bold text-emerald-700',
+                    inactivePill: 'text-emerald-600',
+                    inactiveLabel: 'font-medium text-emerald-700/75'
+                },
+                pembayaran: {
+                    activePill: 'bg-amber-100 text-amber-700',
+                    activeLabel: 'font-bold text-amber-700',
+                    inactivePill: 'text-amber-600',
+                    inactiveLabel: 'font-medium text-amber-700/75'
+                },
+                krs: {
+                    activePill: 'bg-teal-100 text-teal-700',
+                    activeLabel: 'font-bold text-teal-700',
+                    inactivePill: 'text-teal-600',
+                    inactiveLabel: 'font-medium text-teal-700/75'
+                },
+                jadwal: {
+                    activePill: 'bg-sky-100 text-sky-700',
+                    activeLabel: 'font-bold text-sky-700',
+                    inactivePill: 'text-sky-600',
+                    inactiveLabel: 'font-medium text-sky-700/75'
+                }
+            };
+
+            ['beranda', 'pembayaran', 'krs', 'jadwal'].forEach(t => {
+                const mbtn = document.getElementById('mnav-' + t);
+                if (!mbtn) return;
+                const mpill = mbtn.querySelector('.mnav-pill');
+                const mlabel = mbtn.querySelector('.mnav-label');
+                const style = navStyles[t];
+                if (t === tab) {
+                    mpill.className = `mnav-pill px-4 py-1 rounded-full transition-all ${style.activePill}`;
+                    mlabel.className = `mnav-label text-[10px] ${style.activeLabel}`;
+                } else {
+                    mpill.className = `mnav-pill px-4 py-1 rounded-full transition-all ${style.inactivePill}`;
+                    mlabel.className = `mnav-label text-[10px] ${style.inactiveLabel}`;
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // --- Notifications ---
+        function toggleNotifications() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        function addNotification(title, body) {
+            notifications.unshift({ title, body, read: false, time: 'Baru saja' });
+            renderNotifications();
+        }
+
+        function markAllRead() {
+            notifications.forEach(n => n.read = true);
+            renderNotifications();
+        }
+
+        function renderNotifications() {
+            const dot = document.getElementById('notif-dot');
+            const list = document.getElementById('notif-list');
+            const unread = notifications.some(n => !n.read);
+            dot.classList.toggle('hidden', !unread);
+
+            if (notifications.length === 0) {
+                list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Belum ada notifikasi baru.</div>`;
+                return;
+            }
+            list.innerHTML = notifications.map(n => `
+                <div class="p-3.5 ${n.read ? 'bg-white' : 'bg-emerald-50/50'}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800">${n.title}</span>
+                        <span class="text-[10px] text-slate-400">${n.time}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${n.body}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- Billing Flow ---
+        function renderBilling() {
+            const container = document.getElementById('billing-container');
+            const bIcon = document.getElementById('beranda-billing-icon');
+            const bText = document.getElementById('beranda-billing-text');
+
+            if (billingState === 'empty') {
+                bIcon.className = 'w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0';
+                bText.textContent = 'Tagihan semester Ganjil 2026/2027 belum terbit.';
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-amber-200 p-6 sm:p-8 text-center shadow-sm space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+                        </div>
+                        <div class="max-w-md mx-auto space-y-1.5">
+                            <h3 class="text-base font-extrabold text-slate-900">Tagihan Belum Tersedia</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Tagihan UKT semester Ganjil 2026/2027 belum diterbitkan atau sedang disinkronisasi oleh bagian keuangan.</p>
+                        </div>
+                        <button onclick="handleRefetch()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold shadow-md transition-all">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Cek Ulang / Minta Tagihan
+                        </button>
+                    </div>
+                `;
+            } else if (billingState === 'requested') {
+                bIcon.className = 'w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0';
+                bText.textContent = 'Permintaan tagihan #REQ-2026-089 sedang diproses admin.';
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-teal-200 p-6 sm:p-8 text-center shadow-sm space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                            <i data-lucide="clock" class="w-8 h-8"></i>
+                        </div>
+                        <div class="max-w-md mx-auto space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[11px] font-bold">Tiket #REQ-2026-089</span>
+                            <h3 class="text-base font-extrabold text-slate-900">Menunggu Verifikasi Admin</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">Permintaan Anda sudah dikirim ke bagian keuangan. Tombol pengajuan ulang dinonaktifkan selama <strong>24 jam</strong>.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <button disabled class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i> Cooldown 24 Jam
+                            </button>
+                            <button onclick="simulateAdminPublish()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Simulasikan Tagihan Terbit
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (billingState === 'ready') {
+                bIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0';
+                bText.textContent = 'Tagihan UKT Rp 4.500.000 siap dibayar.';
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-emerald-200 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] text-emerald-100 font-medium">INV/UKT/UIKA/2026/089</div>
+                                <button onclick="copyVA()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition-colors">Salin</button>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-white/20 text-xs font-bold">Belum Lunas</span>
+                        </div>
+                        <div class="p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                <span class="text-xs text-slate-500">Total Tagihan</span>
+                                <span class="text-xl font-extrabold text-slate-900">Rp 4.500.000</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-[11px] text-slate-500 font-medium">Virtual Account BNI</div>
+                                    <div class="text-sm sm:text-base font-extrabold font-mono text-slate-900 mt-0.5">${STUDENT.va}</div>
+                                </div>
+                                <button onclick="copyVA()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-colors">Salin</button>
+                            </div>
+                            <button onclick="openPayModal()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all">
+                                Bayar Sekarang
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (billingState === 'paid') {
+                bIcon.className = 'w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0';
+                bText.textContent = 'UKT Semester Ganjil 2026/2027 sudah Lunas.';
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-emerald-300 p-6 sm:p-8 text-center shadow-sm space-y-3">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="badge-check" class="w-9 h-9"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Pembayaran Lunas!</h3>
+                        <p class="text-xs text-slate-500">Terima kasih, tagihan UKT Semester Ganjil 2026/2027 sebesar <strong>Rp 4.500.000</strong> telah terverifikasi.</p>
+                        <div class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">INV/UKT/UIKA/2026/089 &bull; LUNAS</div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function handleRefetch() {
+            showToast('Melakukan sinkronisasi ke server keuangan...');
+            setTimeout(() => {
+                document.getElementById('modal-request').classList.remove('hidden');
+            }, 600);
+        }
+
+        function closeRequestModal() {
+            document.getElementById('modal-request').classList.add('hidden');
+        }
+
+        function submitBillingRequest(e) {
+            e.preventDefault();
+            closeRequestModal();
+            billingState = 'requested';
+            addNotification('Tiket #REQ-2026-089 Dibuat', 'Permintaan penerbitan tagihan UKT Anda sedang menunggu verifikasi admin keuangan.');
+            renderBilling();
+            showToast('Permintaan tagihan berhasil dikirim!');
+        }
+
+        function simulateAdminPublish() {
+            billingState = 'ready';
+            addNotification('Tagihan UKT Telah Terbit!', 'Tagihan sebesar Rp 4.500.000 siap dibayar via VA BNI ' + STUDENT.va);
+            renderBilling();
+            showToast('Notifikasi baru: Tagihan UKT sudah terbit!');
+        }
+
+        function openPayModal() {
+            document.getElementById('modal-pay').classList.remove('hidden');
+        }
+
+        function closePayModal() {
+            document.getElementById('modal-pay').classList.add('hidden');
+        }
+
+        function confirmPayment() {
+            closePayModal();
+            billingState = 'paid';
+            addNotification('Pembayaran UKT Berhasil', 'Status tagihan INV/UKT/UIKA/2026/089 kini telah Lunas.');
+            renderBilling();
+            showToast('Pembayaran berhasil! Status berubah menjadi Lunas.');
+        }
+
+        function copyVA() {
+            const temp = document.createElement('textarea');
+            temp.value = STUDENT.va.replace(/\s+/g, '');
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Nomor VA BNI berhasil disalin!');
+        }
+
+        function resetSimulation() {
+            billingState = 'empty';
+            notifications = [];
+            renderBilling();
+            renderNotifications();
+            showToast('Simulasi berhasil di-reset ke kondisi awal.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        window.onload = function () {
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
